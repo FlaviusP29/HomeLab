@@ -32,13 +32,13 @@ Turns out the latest NSv images ship with certificates that Workstation Pro reje
 
 ### Attempt 2 — Hyper-V (raw)
 
-Switched to Hyper-V, imported the same OVA. **Failed again.** This time, the issue wasn't the image or certificates — I just hadn't configured the Hyper-V environment correctly. The VM would fail to boot.
+Switched to Hyper-V. There is no direct import for NSv there: I had to create the virtual machine myself and then attach the NSv disk to it. **Failed again.** This time, the issue wasn't the image or certificates — I just hadn't configured the Hyper-V environment correctly. The VM would fail to boot.
 
-### Attempt 3 — Hyper-V (dedicated image + preparation)
+### Attempt 3 — Hyper-V (VM built by hand + Hyper-V image)
 
-After more digging, I found the real fix. Instead of forcing the OVA into Hyper-V, I used the **Hyper-V package that SonicWall provides for NSv**, and prepared the VM correctly:
+After more digging, I found the real fix. I downloaded the **Hyper-V image that SonicWall provides for NSv** (not the OVA) and prepared the VM correctly:
 
-1. **Use the Hyper-V package**, not the OVA. It is a virtual disk made for Hyper-V, attached to the VM as the boot disk.
+1. **Create the VM manually** with the settings below first, then attach the NSv disk image to it as the boot disk. There is no import wizard for this.
 2. **Generation 2 VM (UEFI).** The firmware boots `\EFI\BOOT\bootx64.efi` from the NSv disk.
 
    ![Hyper-V firmware settings of the NSv VM](../docs/images/nsv-hyperv-firmware.png)
@@ -47,19 +47,19 @@ After more digging, I found the real fix. Instead of forcing the OVA into Hyper-
 
    ![Hyper-V security settings of the NSv VM](../docs/images/nsv-hyperv-security.png)
 
-4. **MAC address spoofing enabled** on the VM's network adapters (*Network Adapter → Advanced Features*) — NSv needs to answer ARP for its own interfaces. In PowerShell:
+4. **Three network adapters** in this order: `Internal - LAN X0`, `External - WAN X1`, `Internal_Server`.
 
-   ```powershell
-   Set-VMNetworkAdapter -VMName "NSv XS - Gen 8" -MacAddressSpoofing On
-   ```
+MAC address spoofing is **Off** on all three adapters in my lab and the NSv works fine, so it is not needed in this setup:
 
-5. **Three network adapters** in this order: `Internal - LAN X0`, `External - WAN X1`, `Internal_Server`.
+```powershell
+Get-VMNetworkAdapter -VMName "NSv XS - Gen 8" | Select Name, MacAddressSpoofing
+```
 
 Once I had these steps right, the latest NSv version booted cleanly and I could access the SonicOS web interface.
 
 ## What I learned
 
-- **NSv is finicky about its deployment path**, more than about configuration. Use the package built for your hypervisor instead of converting another one.
+- **NSv is finicky about its deployment path**, more than about configuration. Use the image built for your hypervisor (the Hyper-V package for Hyper-V) and build the VM with the right settings before attaching it.
 - The OVA isn't "broken": on some versions its certificate doesn't match what VMware Workstation Pro expects during import.
 - Hyper-V works, but it's **not plug-and-play** like VMware usually is.
 - The actual firewall setup (interfaces, zones, policies) was straightforward once I had the VM running.

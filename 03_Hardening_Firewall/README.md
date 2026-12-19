@@ -31,26 +31,26 @@ I changed the default management port from `443` to a non-standard custom port. 
 - **HTTPS:** The only allowed protocol for GUI access.
 - **Redirection:** Any attempt to connect via HTTP is automatically redirected to HTTPS.
 
-## 3. Restricting Access with "FWMGMT" Object
+## 3. Restricting Access with "FWMGMTACCESS" Object
 
 To ensure that **only my workstation** can manage the firewall via the WAN interface, I created a specific address object and applied it to an Access Rule.
 
 ### Step A: Create the Address Object
-Created a Network Object named `FWMGMT` containing the static IP of the host PC.
+Created a Network Object named `FWMGMTACCESS` containing the static IP of the host PC.
 
-<img width="1286" height="34" alt="FWMGMT address object in SonicOS" src="https://github.com/user-attachments/assets/78ca9b54-8660-4196-98ea-7c49bb685a49" />
+<img width="1286" height="34" alt="FWMGMTACCESS address object in SonicOS" src="https://github.com/user-attachments/assets/78ca9b54-8660-4196-98ea-7c49bb685a49" />
 
 
 ### Step B: Configure the Access Rule
-Created a rule allowing management traffic to the firewall's own WAN interface (so both source and destination zone are `WAN`) specifically from the `FWMGMT` object. All other management attempts are dropped by the implicit deny rules.
+Created a rule allowing management traffic to the firewall's own WAN interface (so both source and destination zone are `WAN`) specifically from the `FWMGMTACCESS` object. All other management attempts are dropped by the implicit deny rules.
 
 *   **Action:** Allow
 *   **From Zone:** WAN
 *   **To Zone:** WAN
-*   **Source:** `FWMGMT` (my host IP)
+*   **Source:** `FWMGMTACCESS` (my host IP)
 *   **Service:** HTTPS MANAGEMENT (Custom Port)
 
-<img width="1096" height="649" alt="Access rule allowing HTTPS management from FWMGMT only" src="https://github.com/user-attachments/assets/82ccce94-bad6-4c9f-9e01-917e228ce202" />
+<img width="1096" height="649" alt="Access rule allowing HTTPS management from FWMGMTACCESS only" src="https://github.com/user-attachments/assets/82ccce94-bad6-4c9f-9e01-917e228ce202" />
 
 ## Conclusion
 Management of the firewall is now restricted to a single host IP, over HTTPS only, on a non-default port. The NSv WAN sits on my home network (behind my router), so this protects the management interface from every other device on that network. The security services from section 1 are enabled; test evidence for them is still to be added.

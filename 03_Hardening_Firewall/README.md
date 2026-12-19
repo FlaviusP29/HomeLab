@@ -16,7 +16,7 @@ Using the newly activated licenses, I enabled the core protection suites to ensu
 
 > *Note: With DPI enabled, the firewall can now inspect HTTPS traffic for deeper visibility.*
 
-<img width="600" height="641" alt="image" src="https://github.com/user-attachments/assets/93f2d5d2-96d3-488f-989f-15d3dc580af9" />
+<img width="600" height="641" alt="SonicOS security services enabled" src="https://github.com/user-attachments/assets/93f2d5d2-96d3-488f-989f-15d3dc580af9" />
 
 
 ## 2. Management Interface Hardening
@@ -24,7 +24,7 @@ Using the newly activated licenses, I enabled the core protection suites to ensu
 By default, SonicOS allows management via standard ports (HTTP/HTTPS). To reduce the attack surface, I implemented strict controls over how the device can be accessed.
 
 ### Changing the Management Port
-I changed the default management port from `443` to a non-standard custom port. This effectively hides the interface from automated internet scanners that target default configurations.
+I changed the default management port from `443` to a non-standard custom port. This avoids the default port that automated scanners target. It is obscurity, not protection on its own: the real control is the source-restricted access rule in section 3.
 
 ### Forcing HTTPS & Disabling HTTP
 - **HTTP:** Completely disabled to prevent credentials being sent in clear text.
@@ -38,22 +38,22 @@ To ensure that **only my workstation** can manage the firewall via the WAN inter
 ### Step A: Create the Address Object
 Created a Network Object named `FWMGMT` containing the static IP of the host PC.
 
-<img width="1286" height="34" alt="image" src="https://github.com/user-attachments/assets/78ca9b54-8660-4196-98ea-7c49bb685a49" />
+<img width="1286" height="34" alt="FWMGMT address object in SonicOS" src="https://github.com/user-attachments/assets/78ca9b54-8660-4196-98ea-7c49bb685a49" />
 
 
 ### Step B: Configure the Access Rule
-Created a rule allowing traffic from `WAN` to `LAN` (Management) specifically for the `FWMGMT` object. All other management attempts are dropped by the implicit deny rules.
+Created a rule allowing management traffic to the firewall's own WAN interface (so both source and destination zone are `WAN`) specifically from the `FWMGMT` object. All other management attempts are dropped by the implicit deny rules.
 
 *   **Action:** Allow
 *   **From Zone:** WAN
 *   **To Zone:** WAN
-*   **Source:** `FWMGMTACCESS` (My Host IP)
+*   **Source:** `FWMGMT` (my host IP)
 *   **Service:** HTTPS MANAGEMENT (Custom Port)
 
-<img width="1096" height="649" alt="image" src="https://github.com/user-attachments/assets/82ccce94-bad6-4c9f-9e01-917e228ce202" />
+<img width="1096" height="649" alt="Access rule allowing HTTPS management from FWMGMT only" src="https://github.com/user-attachments/assets/82ccce94-bad6-4c9f-9e01-917e228ce202" />
 
 ## Conclusion
-The firewall is now hardened against external brute-force attacks and unauthorized configuration changes. Management is restricted to a single IP address over an encrypted channel on a non-standard port.
+Management of the firewall is now restricted to a single host IP, over HTTPS only, on a non-default port. The NSv WAN sits on my home network (behind my router), so this protects the management interface from every other device on that network. The security services from section 1 are enabled; test evidence for them is still to be added.
 
 ---
-*Previous: [Synchronize Licenses](../Synchronize_Licenses/README.md)*
+*Previous: [Synchronize Licenses](../02_Synchronize_Licenses/README.md) · Next: [Windows Server 2022](../04_Windows_Server_2022/README.md)*

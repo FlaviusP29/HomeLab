@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 670" width="800" height="670" font-family="Arial, Helvetica, sans-serif">
+  <title>HomeLab topology</title>
+  <desc>Windows 11 host running Hyper-V. The SonicWall NSv WAN (X1) is bridged to the home network through an external virtual switch. Windows Server 2022 (X0) and AlmaLinux (X2) sit behind the NSv on separate internal virtual switches.</desc>
+  <rect width="800" height="670" fill="#ffffff"/>
+
+  <!-- Internet -->
+  <ellipse cx="400" cy="48" rx="110" ry="30" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
+  <text x="400" y="53" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e3a8a">Internet / ISP</text>
+  <line x1="400" y1="78" x2="400" y2="120" stroke="#374151" stroke-width="2"/>
+
+  <!-- Home router -->
+  <rect x="320" y="120" width="160" height="50" rx="8" fill="#f3f4f6" stroke="#374151" stroke-width="2"/>
+  <text x="400" y="142" text-anchor="middle" font-size="14" font-weight="bold" fill="#111827">Home router</text>
+  <text x="400" y="159" text-anchor="middle" font-size="11" fill="#4b5563">DHCP + NAT</text>
+  <line x1="400" y1="170" x2="400" y2="250" stroke="#374151" stroke-width="2"/>
+  <text x="412" y="208" font-size="11" fill="#4b5563">home network (private IPs)</text>
+
+  <!-- Hyper-V host container -->
+  <rect x="40" y="215" width="720" height="430" rx="12" fill="#f9fafb" stroke="#6b7280" stroke-width="2" stroke-dasharray="8 5"/>
+  <text x="56" y="238" font-size="13" font-weight="bold" fill="#374151">Windows 11 host · Hyper-V</text>
+
+  <!-- External switch -->
+  <rect x="255" y="250" width="290" height="44" rx="6" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+  <text x="400" y="269" text-anchor="middle" font-size="13" font-weight="bold" fill="#4c1d95">External - WAN X1</text>
+  <text x="400" y="285" text-anchor="middle" font-size="11" fill="#5b21b6">external vSwitch, bridged to physical NIC</text>
+
+  <!-- Host OS -->
+  <rect x="590" y="250" width="150" height="44" rx="6" fill="#ffffff" stroke="#374151" stroke-width="2"/>
+  <text x="665" y="269" text-anchor="middle" font-size="13" font-weight="bold" fill="#111827">Host OS</text>
+  <text x="665" y="285" text-anchor="middle" font-size="11" fill="#4b5563">management PC</text>
+  <line x1="545" y1="272" x2="590" y2="272" stroke="#374151" stroke-width="2"/>
+
+  <!-- NSv -->
+  <line x1="400" y1="294" x2="400" y2="350" stroke="#374151" stroke-width="2"/>
+  <text x="412" y="328" font-size="11" fill="#4b5563">X1 · WAN · DHCP, private IP</text>
+  <rect x="290" y="350" width="220" height="64" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+  <text x="400" y="376" text-anchor="middle" font-size="15" font-weight="bold" fill="#7c2d12">SonicWall NSv</text>
+  <text x="400" y="396" text-anchor="middle" font-size="11" fill="#9a3412">Hyper-V VM · 2 vCPU · 4 GB</text>
+
+  <!-- Links to internal switches -->
+  <line x1="340" y1="414" x2="200" y2="475" stroke="#374151" stroke-width="2"/>
+  <line x1="460" y1="414" x2="600" y2="475" stroke="#374151" stroke-width="2"/>
+  <text x="240" y="440" text-anchor="end" font-size="11" fill="#4b5563">X0 · LAN</text>
+  <text x="240" y="454" text-anchor="end" font-size="11" fill="#4b5563">172.16.100.1/24</text>
+  <text x="560" y="440" font-size="11" fill="#4b5563">X2 · Custom LAN</text>
+  <text x="560" y="454" font-size="11" fill="#4b5563">172.16.200.1/24</text>
+
+  <!-- Internal switches -->
+  <rect x="100" y="475" width="200" height="40" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="200" y="500" text-anchor="middle" font-size="13" font-weight="bold" fill="#14532d">Internal - LAN X0</text>
+  <rect x="500" y="475" width="200" height="40" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="600" y="500" text-anchor="middle" font-size="13" font-weight="bold" fill="#14532d">Internal_Server</text>
+
+  <!-- VMs -->
+  <line x1="200" y1="515" x2="200" y2="560" stroke="#374151" stroke-width="2"/>
+  <line x1="600" y1="515" x2="600" y2="560" stroke="#374151" stroke-width="2"/>
+  <rect x="100" y="560" width="200" height="56" rx="8" fill="#ffffff" stroke="#374151" stroke-width="2"/>
+  <text x="200" y="584" text-anchor="middle" font-size="14" font-weight="bold" fill="#111827">Windows Server 2022</text>
+  <text x="200" y="602" text-anchor="middle" font-size="11" fill="#4b5563">Active Directory · 6 vCPU · 8 GB</text>
+  <rect x="500" y="560" width="200" height="56" rx="8" fill="#ffffff" stroke="#374151" stroke-width="2"/>
+  <text x="600" y="584" text-anchor="middle" font-size="14" font-weight="bold" fill="#111827">AlmaLinux Server</text>
+  <text x="600" y="602" text-anchor="middle" font-size="11" fill="#4b5563">Linux server</text>
+
+  <text x="400" y="662" text-anchor="middle" font-size="10" fill="#6b7280">Internet access for the internal servers goes through the NSv (X0 / X2 → X1 → home router).</text>
+</svg>

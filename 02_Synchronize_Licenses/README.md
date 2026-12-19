@@ -44,4 +44,4 @@ Once the sync completes, all licensed services — **IPS, Anti-Malware, Gateway 
 
 ---
 
-*Previous: [< Back to Home Lab Guide](../README.md)                                *Next: [Hardening SonicWall NSv Security](../Hardening_Firewall/README.md)*
+*Previous: [NSv Deployment](../01_NSv_Deployment/README.md) · Next: [Hardening SonicWall NSv Security](../03_Hardening_Firewall/README.md)*

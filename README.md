@@ -1,48 +1,29 @@
 # HomeLab
-My home lab environment - SonicWall NSv firewall + Alma Linux server + AD server 2022
 
-# SonicWall NSv — Installation & Setup Guide
+My home lab: a **SonicWall NSv** firewall protecting a **Windows Server 2022** domain controller and an **AlmaLinux** server, all running on Hyper-V on a Windows 11 host. This repo documents how I built it, what broke along the way, and how I fixed it.
 
-> *Note: IP addresses in this guide use lab addressing for transparency. The topology and configurations shown are real.*
+![Lab topology](docs/images/topology.svg)
 
-## The VM layer
+The NSv WAN interface (X1) is bridged to my home network and gets a private IP from my router, like my physical PC. AD and Alma sit behind the NSv on separate segments and reach the internet through it.
 
-I chose **Windows 11 + Hyper-V** as my host because it's what I already had — no extra software, no Proxmox, no ESXi license needed. The NSv runs as a VM on the internal virtual switch, with Windows Server 2022 (AD) and AlmaLinux on separate LAN segments behind it.
+## Lab at a glance
 
-## The struggle to deploy NSv
+| Component | Role | Details |
+| :--- | :--- | :--- |
+| Windows 11 host | Hypervisor | Hyper-V |
+| SonicWall NSv | Firewall | 2 vCPU, 4 GB RAM, Hyper-V Generation 2 |
+| Windows Server 2022 | Active Directory | 6 vCPU, 8 GB RAM, LAN X0 (`172.16.100.0/24`) |
+| AlmaLinux | Linux server | Custom LAN X2 (`172.16.200.0/24`) |
 
-I'll be honest: getting NSv running was harder than the actual configuration. Here's the journey:
+## Documentation
 
-### Attempt 1 — VMware Workstation Pro
+| # | Topic | Status |
+| :-- | :--- | :--- |
+| 01 | [NSv deployment on Hyper-V](01_NSv_Deployment/README.md) | ✅ Documented |
+| 02 | [Synchronize SonicWall licenses](02_Synchronize_Licenses/README.md) | ✅ Documented |
+| 03 | [Hardening the firewall](03_Hardening_Firewall/README.md) | ✅ Documented · 🚧 test evidence to add |
+| 04 | [Windows Server 2022 / Active Directory](04_Windows_Server_2022/README.md) | 🚧 Configured, documentation in progress (DC promotion, OUs/users, GPOs) |
+| 05 | NAT and access rules on the NSv | 🚧 Configured, documentation in progress |
+| 06 | AlmaLinux server | 🚧 Configured, documentation in progress |
 
-First I tried the obvious path: download the latest NSv OVA, import into Workstation Pro. **Failed immediately** with:
-
-> `Couldn't load the image`
-
-Turns out the latest NSv images ship with certificates that Workstation Pro rejects during OVA import. I searched multiple forums and repos — several people had the same issue. The consensus: the OVA *format* is broken on older VMware versions, not the VM itself.
-
-### Attempt 2 — Hyper-V (raw)
-
-Switched to Hyper-V, imported the same OVA. **Failed again.** This time, the issue wasn't the image or certificates — I just hadn't configured the Hyper-V environment correctly. The VM would fail to boot.
-
-### Attempt 3 — Hyper-V (with preparation)
-
-After more digging, I found the real fix. The NSv image works fine on Hyper-V **if you prepare the environment correctly first**. The key steps I was missing:
-
-1. **Disable Secure Boot** on the NSv VM — SonicWall's EFI bootloader isn't signed for Hyper-V's secure boot chain
-2. **Use Generation 1** (not Generation 2) VM — NSv expects BIOS, not UEFI
-3. **Import the OVA as a .vhd** — convert from OVA first, then attach to Hyper-V (or use the .ovf/ovf export path)
-4. **Enable MAC address spoofing** on the virtual switch — NSv needs to respond to ARP for its management interface
-
-Once I had these steps right, the latest NSv version booted cleanly and I could access the SonicOS web interface.
-
-## What I learned
-
-- **NSv is finicky about its deployment path**, more than about configuration
-- The certificates aren't "broken" — they just don't match the extensions what consumer hypervisors expect, on some OVA versions for VMware Workstation PRO.
-- Hyper-V works, but it's **not plug-and-play** like VMware usually is
-- The actual firewall setup (interfaces, zones, policies) was straightforward once I had the VM running
-
----
-
-*Next: [Synchronize SonicWall Licenses](Synchronize_Licenses/README.md)*
+> *Note: IP addresses in this repo use lab addressing for transparency. The topology and configurations shown are real.*

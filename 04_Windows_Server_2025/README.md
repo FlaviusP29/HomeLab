@@ -1,9 +1,9 @@
-# Windows Server 2022 VM Configuration
+# Windows Server 2025 VM Configuration
 
 ## Hardware Specifications
 *   **RAM:** 8 GB
 *   **vCPUs:** 6
-*   **OS:** Windows Server 2022
+*   **OS:** Windows Server 2025 Datacenter (Evaluation)
 
 ## Initial Configuration & AD DS Setup
 Post-installation, the server was configured as an **Active Directory Domain Controller** following these steps:

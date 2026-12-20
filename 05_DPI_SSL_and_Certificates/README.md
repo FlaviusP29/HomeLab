@@ -37,6 +37,8 @@ I enabled both **DPI SSL Client** and **DPI SSL Server** on the `LAN` zone.
 
 ![LAN zone with DPI-SSL enabled](../docs/images/dpi-ssl/zone-dpi-ssl-enabled.png)
 
+DPI SSL Client is the one that matters in this test: it inspects HTTPS traffic leaving the zone. I enabled **DPI SSL Server** on purpose because I plan to use it later; it has no role here.
+
 ## Step 3 — Result without the certificate
 
 Right after enabling it, HTTPS sites stopped loading on the DC. For example, `www.twitch.tv` fails with `NET::ERR_CERT_AUTHORITY_INVALID`. The site uses HSTS, so Chrome does not even offer a way to click through.
@@ -47,7 +49,9 @@ This is the expected behavior: the NSv presents a certificate signed by its own 
 
 ## Step 4 — Install the SonicWall DPI-SSL certificate
 
-I took the SonicWall DPI-SSL CA certificate from the NSv and installed it on the domain controller as a trusted root certificate.
+I took the **default DPI-SSL CA certificate** that ships with the NSv and installed it **manually** on the domain controller, in the *Trusted Root Certification Authorities* store.
+
+In the other direction, I also installed a certificate created on the DC onto the NSv. It is not involved in this test: the certificate the browser receives is the NSv's default one, as step 5 shows.
 
 ## Step 5 — Result with the certificate installed
 
@@ -55,11 +59,15 @@ With the certificate trusted, HTTPS browsing works again with DPI-SSL enabled:
 
 ![Browsing works with DPI-SSL on and the certificate installed](../docs/images/dpi-ssl/browser-after-cert-installed.png)
 
+To confirm who signs the certificates now, I opened the certificate of `twitch.tv` in Chrome. It is issued **by `SonicWALL Firewall DPI-SSL`** (organization `SonicWALL Inc.`), not by a public certificate authority:
+
+![Chrome certificate viewer: twitch.tv issued by SonicWALL Firewall DPI-SSL](../docs/images/dpi-ssl/certificate-viewer-twitch.png)
+
 ## What this proves (and what it doesn't)
 
-- **Proven:** DPI-SSL is active on the LAN zone. The error in step 3 only appears when the NSv intercepts the TLS session, and it disappears once the client trusts the NSv's CA.
+- **Proven:** DPI-SSL is active on the LAN zone. The certificate for `twitch.tv` is signed by the NSv instead of a public CA, the browser rejects it until the NSv's CA is trusted (step 3), and accepts it after installing the CA (step 5).
 - **Not tested yet:** that the security services actually block something inside HTTPS, and any exclusions. For now I have not blocked anything, so this page only shows that decryption works without breaking browsing.
 
 ---
 
-*Previous: [Windows Server 2022](../04_Windows_Server_2022/README.md)*
+*Previous: [Windows Server 2025](../04_Windows_Server_2025/README.md)*

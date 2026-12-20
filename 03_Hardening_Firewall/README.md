@@ -56,4 +56,4 @@ Created a rule allowing management traffic to the firewall's own WAN interface (
 Management of the firewall is now restricted to a single host IP, over HTTPS only, on a non-default port. The NSv WAN sits on my home network (behind my router), so this protects the management interface from every other device on that network. The security services from section 1 are enabled; test evidence for them is still to be added.
 
 ---
-*Previous: [Synchronize Licenses](../02_Synchronize_Licenses/README.md) · Next: [Windows Server 2022](../04_Windows_Server_2022/README.md)*
+*Previous: [Synchronize Licenses](../02_Synchronize_Licenses/README.md) · Next: [Windows Server 2025](../04_Windows_Server_2025/README.md)*

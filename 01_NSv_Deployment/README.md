@@ -4,13 +4,13 @@
 
 ## The VM layer
 
-I chose **Windows 11 + Hyper-V** as my host because it's what I already had — no extra software, no Proxmox, no ESXi license needed. The NSv runs as a VM with three virtual network adapters, and Windows Server 2022 (AD) and AlmaLinux sit on separate internal segments behind it.
+I chose **Windows 11 + Hyper-V** as my host because it's what I already had — no extra software, no Proxmox, no ESXi license needed. The NSv runs as a VM with three virtual network adapters, and Windows Server 2025 (AD) and AlmaLinux sit on separate internal segments behind it.
 
 ![Lab topology](../docs/images/topology.svg)
 
 | NSv interface | Zone | Hyper-V switch | Addressing | Connected to |
 | :--- | :--- | :--- | :--- | :--- |
-| **X0** | LAN | `Internal - LAN X0` | `172.16.100.1/24` | Windows Server 2022 (AD) |
+| **X0** | LAN | `Internal - LAN X0` | `172.16.100.1/24` | Windows Server 2025 (AD) |
 | **X1** | WAN | `External - WAN X1` | DHCP from my home router (private IP) | Home network, through the host's physical NIC |
 | **X2** | Custom LAN | `Internal_Server` | `172.16.200.1/24` | AlmaLinux |
 

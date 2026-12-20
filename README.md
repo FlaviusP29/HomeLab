@@ -23,7 +23,9 @@ The NSv WAN interface (X1) is bridged to my home network and gets a private IP f
 | 02 | [Synchronize SonicWall licenses](02_Synchronize_Licenses/README.md) | ✅ Documented |
 | 03 | [Hardening the firewall](03_Hardening_Firewall/README.md) | ✅ Documented · 🚧 test evidence to add |
 | 04 | [Windows Server 2022 / Active Directory](04_Windows_Server_2022/README.md) | 🚧 Configured, documentation in progress (DC promotion, OUs/users, GPOs) |
-| 05 | NAT and access rules on the NSv | 🚧 Configured, documentation in progress |
-| 06 | AlmaLinux server | 🚧 Configured, documentation in progress |
+| 05 | [DPI-SSL and certificates](05_DPI_SSL_and_Certificates/README.md) | ✅ Documented · 🚧 certificate steps to detail |
+| 06 | NAT and access rules on the NSv | 🚧 Configured, documentation in progress |
+| 07 | AlmaLinux server | 🚧 Configured, documentation in progress |
+| 08 | LDAP integration with Active Directory | 🚧 In progress (AD test account created) |
 
 > *Note: IP addresses in this repo use lab addressing for transparency. The topology and configurations shown are real.*

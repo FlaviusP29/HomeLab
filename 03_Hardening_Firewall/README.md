@@ -14,7 +14,7 @@ Using the newly activated licenses, I enabled the core protection suites to ensu
 | **Content Filter** | On | Filters web content based on category policies. |
 | **DPI SSL / SSH** | On | Inspects encrypted traffic for hidden threats. |
 
-> *Note: With DPI enabled, the firewall can now inspect HTTPS traffic for deeper visibility.*
+> *Note: With DPI enabled, the firewall can inspect HTTPS traffic for deeper visibility, but only once the clients trust the firewall's certificate. See [DPI-SSL and Certificates](../05_DPI_SSL_and_Certificates/README.md).*
 
 <img width="600" height="641" alt="SonicOS security services enabled" src="https://github.com/user-attachments/assets/93f2d5d2-96d3-488f-989f-15d3dc580af9" />
 
